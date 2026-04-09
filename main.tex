@@ -1,0 +1,225 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+% -------------------------------------------------
+% Encoding, typography, and layout
+% -------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{indentfirst}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{etoolbox}
+\usepackage{appendix}
+\usepackage{enumitem}
+
+% -------------------------------------------------
+% Mathematics and algorithms
+% -------------------------------------------------
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{siunitx}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+% -------------------------------------------------
+% Tables and figures
+% -------------------------------------------------
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{threeparttable}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{placeins}
+\usepackage{xcolor}
+
+% -------------------------------------------------
+% Referencing and hyperlinks
+% -------------------------------------------------
+\usepackage{cite}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,capitalise,noabbrev]{cleveref}
+\usepackage{url}
+
+% -------------------------------------------------
+% Graphics path
+% -------------------------------------------------
+\graphicspath{{Images/}}
+
+% -------------------------------------------------
+% Global spacing and paragraph settings
+% -------------------------------------------------
+\onehalfspacing
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0.35em}
+\setlist[itemize]{leftmargin=2em}
+\setlist[enumerate]{leftmargin=2em}
+
+% -------------------------------------------------
+% Caption formatting
+% -------------------------------------------------
+\captionsetup{
+    font=small,
+    labelfont=bf,
+    textfont=it,
+    justification=centering
+}
+\captionsetup[table]{position=top}
+
+% -------------------------------------------------
+% Table helpers
+% -------------------------------------------------
+\renewcommand{\arraystretch}{1.2}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% -------------------------------------------------
+% Chapter and section styling
+% -------------------------------------------------
+\titleformat{\chapter}[display]
+  {\bfseries\Huge}
+  {\filright\MakeUppercase{\chaptertitlename}\ \thechapter}
+  {1ex}
+  {\titlerule\vspace{1ex}\filleft}
+  [\vspace{1ex}\titlerule]
+
+\titleformat{\section}
+  {\bfseries\Large}
+  {\thesection}
+  {0.75em}
+  {}
+
+\titleformat{\subsection}
+  {\bfseries\large}
+  {\thesubsection}
+  {0.75em}
+  {}
+
+% -------------------------------------------------
+% Header and footer styling
+% -------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{A Universally Designed Dietary Mobile Application}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% -------------------------------------------------
+% Theorem-like environments
+% -------------------------------------------------
+\newtheorem{definition}{Definition}[chapter]
+\newtheorem{proposition}{Proposition}[chapter]
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}{Lemma}[chapter]
+
+% -------------------------------------------------
+% Metadata
+% -------------------------------------------------
+\title{\textbf{A Universally Designed Dietary Mobile Application for Healthier Lifestyles}}
+\author{Student Name}
+\date{2026}
+
+\begin{document}
+
+% -------------------------------------------------
+% Title page
+% -------------------------------------------------
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    {\Huge \textbf{A Universally Designed Dietary Mobile Application for Healthier Lifestyles}\par}
+    \vspace{1.75cm}
+    {\Large A Graduation Project Submitted in Partial Fulfillment of the Requirements for the Degree of \par}
+    \vspace{0.75cm}
+    {\Large \textbf{Bachelor of Science in [Department Name]}\par}
+    \vfill
+    {\large Student Name\par}
+    \vspace{0.5cm}
+    {\large Supervisor: Dr.\ [Supervisor Name]\par}
+    \vfill
+    {\large [University Name]\par}
+    {\large [College / Department]\par}
+    \vspace{0.5cm}
+    {\large 2026\par}
+\end{titlepage}
+
+% -------------------------------------------------
+% Front matter
+% -------------------------------------------------
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+\chapter*{Declaration}
+\addcontentsline{toc}{chapter}{Declaration}
+This dissertation is an original work prepared by the author and has not been submitted, in whole or in part, to any other institution for an academic award. Any ideas, methods, results, or text derived from prior studies are acknowledged appropriately through citations such as \cite{}.
+
+\chapter*{Dedication}
+\addcontentsline{toc}{chapter}{Dedication}
+This page is reserved for dedication text.
+
+\chapter*{Acknowledgements}
+\addcontentsline{toc}{chapter}{Acknowledgements}
+The author expresses sincere appreciation to the supervisor, faculty members, peers, and family for their academic and personal support throughout the development of this project.
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+This study investigates the design, implementation, and evaluation of a universally designed dietary mobile application intended to promote healthier lifestyles across diverse user groups. The work integrates principles of inclusive design, nutrition informatics, mobile software architecture, and user-centered engineering. Particular attention is devoted to accessibility-aware interaction design, cross-platform development using .NET MAUI, data modeling for meal planning and nutritional monitoring, and algorithmic support for personalized dietary recommendations. The dissertation further examines competing mobile development frameworks, formalizes selected decision mechanisms mathematically, and evaluates the resulting system in terms of usability, maintainability, extensibility, and practical health-oriented utility \cite{}.
+
+\chapter*{Keywords}
+\addcontentsline{toc}{chapter}{Keywords}
+Universal Design; Dietary Informatics; Mobile Health; .NET MAUI; Cross-Platform Development; Nutritional Recommendation Systems; Accessibility Engineering
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+% -------------------------------------------------
+% Main matter
+% -------------------------------------------------
+\clearpage
+\pagenumbering{arabic}
+
+\chapter{Introduction}
+\input{Chapters/chapter1_introduction}
+
+\chapter{Literature Review and Theoretical Foundations}
+\input{Chapters/chapter2_literature_review}
+
+\chapter{Requirements Analysis and System Design}
+\input{Chapters/chapter3_system_design}
+
+\chapter{Implementation and Core Algorithms}
+\input{Chapters/chapter4_implementation}
+
+\chapter{Experimental Evaluation and Discussion}
+\input{Chapters/chapter5_evaluation}
+
+\chapter{Conclusions and Future Work}
+\input{Chapters/chapter6_conclusion}
+
+% -------------------------------------------------
+% Bibliography
+% -------------------------------------------------
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+% -------------------------------------------------
+% Appendices
+% -------------------------------------------------
+\begin{appendices}
+\chapter{Supplementary Materials}
+This appendix may include extended tables, screenshots, mathematical derivations, user study instruments, or configuration details that support the main chapters without interrupting narrative continuity.
+\end{appendices}
+
+\end{document}
